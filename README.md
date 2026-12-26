@@ -129,9 +129,13 @@ It knows [Betaflight](https://github.com/betaflight/betaflight) quads and [EdgeT
 
 > Set up my fleet: a whoop, a 5 inch and one radio.
 
-See your OSD before you paste a single line. Left: now. Right: with the new lines. Betaflight's own code draws it, on your computer:
+Preview a change to the OSD, the text over the video in your goggles, before you put it on the quad. This is the layout of the Meteor75 from the top of this page.
+Left, "now": the OSD with the settings that are on the quad today, read from its last backup. Right, "with the paste": the same moment after pasting the new settings into the Betaflight CLI.
+Here they add the used mAh, and an arrow that shows which way to push the stick when the quad lies upside down:
 
-![OSD preview of an invented quad, before and after the new CLI lines](docs/images/osd-preview.jpg)
+![OSD of a Meteor75 in flight and after a crash, before and after the new settings](docs/images/osd-preview.jpg)
+
+Text and positions come from Betaflight's own code, run on your computer. The flight is made up, and the goggles may draw the letters in their own font.
 
 **No script writes to a quad or to a radio.** You run the Betaflight CLI and give Claude the output. Files for the radio's card are copied by Claude only after your OK, with a backup before and a check after.
 
