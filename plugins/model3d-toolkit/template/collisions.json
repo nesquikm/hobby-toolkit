@@ -1,0 +1,9 @@
+{
+  "allowed": [
+    { "a": "screw.*", "b": "case.front", "max_mm": 0.3, "why": "the thread cuts into the plastic post" }
+  ],
+  "floating": [],
+  "clearance": [
+    { "rotor": "fan.rotor", "part": "fan.motor", "min_mm": 0.1, "why": "the hub turns just in front of the motor shaft" }
+  ]
+}

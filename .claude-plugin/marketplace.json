@@ -1,0 +1,40 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hobby-toolkit",
+  "description": "Claude Code plugins for hands-on hobbies: exact browser 3D models of real objects, and care of FPV quads and radios.",
+  "owner": {
+    "name": "nesquikm",
+    "url": "https://github.com/nesquikm"
+  },
+  "plugins": [
+    {
+      "name": "model3d-toolkit",
+      "source": "./plugins/model3d-toolkit",
+      "description": "Build photorealistic, dimension-exact, interactive browser 3D models of real objects from photos, drawings, CAD files and measurements, check them, and share them as a web page or one offline HTML file.",
+      "category": "design",
+      "keywords": [
+        "3d",
+        "three.js",
+        "3d-model",
+        "photorealistic",
+        "measurement",
+        "viewer"
+      ]
+    },
+    {
+      "name": "fpv-toolkit",
+      "source": "./plugins/fpv-toolkit",
+      "description": "Look after FPV quads and EdgeTX radios: back up, check, compare and restore Betaflight settings and radio models, keep track of firmware versions, and preview the Betaflight OSD before you change it.",
+      "category": "productivity",
+      "keywords": [
+        "fpv",
+        "betaflight",
+        "edgetx",
+        "expresslrs",
+        "osd",
+        "backup",
+        "firmware"
+      ]
+    }
+  ]
+}

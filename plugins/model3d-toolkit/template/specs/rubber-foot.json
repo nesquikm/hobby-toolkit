@@ -1,0 +1,14 @@
+{
+  "name": "Rubber foot",
+  "qty": 2,
+  "geometry": "Flat oblong pad glued under the enclosure. z 0 = glued face.",
+  "material": "Rubber",
+  "mass_g": 0.3,
+  "mass_status": "est.",
+  "dims": [
+    {"name": "length", "value": 32, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"},
+    {"name": "width", "value": 6, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"},
+    {"name": "height", "value": 1.2, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"}
+  ],
+  "open_questions": []
+}

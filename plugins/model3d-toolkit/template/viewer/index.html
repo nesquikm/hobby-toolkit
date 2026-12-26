@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket fan (sample) - 3D model</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="view"></div>
+
+<header id="topbar">
+  <button id="btn-panel" title="Show / hide the panel" aria-label="Toggle panel"><span></span><span></span><span></span></button>
+  <div class="title"><strong id="m-name">3D model</strong><span class="muted"><span id="m-sub"></span><span id="bbox">-</span></span></div>
+</header>
+
+<aside id="panel">
+  <section>
+    <h2>View</h2>
+    <div class="btns">
+      <button data-preset="assembled" class="on">Assembled</button>
+      <button data-preset="exploded">Exploded</button>
+      <button data-view="front">Front</button>
+      <button data-view="rear">Rear</button>
+      <button data-view="left">Left</button>
+      <button data-view="right">Right</button>
+      <button data-view="top">Top</button>
+      <button data-view="bottom">Bottom</button>
+    </div>
+    <label class="slider">Explode <input id="explode" type="range" min="0" max="100" value="0"><span id="explode-val">0%</span></label>
+    <div class="btns seg">
+      <button data-mode="solid" class="on">Solid</button>
+      <button data-mode="xray">X-ray</button>
+      <button data-mode="wire">Wireframe</button>
+      <button id="btn-isolate" title="Show only the selected part">Isolate</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tg-ruler"> Ruler (exact overall size)</label>
+      <label id="row-labels"><input type="checkbox" id="tg-labels"> Labels</label>
+      <label id="row-spin"><input type="checkbox" id="tg-spin"> <span id="spin-text">Spin</span></label>
+    </div>
+    <div class="opts" id="variants"></div>
+    <div class="opts">
+      <button id="btn-theme">Theme: auto</button>
+      <button id="btn-quality" title="Photo: once the view rests, the picture is refined with real soft light and shadows. Fast: plain renderer, for slow machines">Quality: Photo</button>
+    </div>
+  </section>
+  <section class="parts-sec">
+    <h2>Parts</h2>
+    <div class="legend"><i class="dot d-v"></i> all sizes measured or derived <i class="dot d-e"></i> some sizes estimated</div>
+    <div id="parts"></div>
+  </section>
+  <section id="mass-sec" hidden>
+    <details><summary><h2 class="inline">Mass</h2> <span class="muted small" id="mass-sum"></span></summary>
+      <table class="mass"><tbody id="mass-rows"></tbody></table></details>
+  </section>
+  <p class="muted small foot">Millimetres. +Y up, +Z front, +X the object's left. Click a part for its sizes and where they come from.</p>
+</aside>
+
+<div id="info" hidden></div>
+
+<div id="loading"><div class="box"><div class="lt">Loading model</div><div class="bar"><div id="load-bar"></div></div><div id="load-text" class="muted small">starting</div></div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

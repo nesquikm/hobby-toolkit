@@ -1,0 +1,76 @@
+{
+ "name": "Wire guard",
+ "qty": 1,
+ "geometry": "Rings on a shallow dome, welded to spokes behind them. z 0 = face of the enclosure.",
+ "material": "Nickel-plated steel wire",
+ "mass_g": 6.5,
+ "mass_status": "est.",
+ "dims": [
+  {
+   "name": "outer_diameter",
+   "value": 45.8,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "wire",
+   "value": 1.3,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "rings",
+   "value": 5,
+   "unit": "pcs",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "ring_pitch",
+   "value": 3.7,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "spokes",
+   "value": 6,
+   "unit": "pcs",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "dome",
+   "value": 2.6,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "rim_height",
+   "value": 0.2,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "note": "rim wire above the face"
+  },
+  {
+   "name": "centre_disc",
+   "value": 12,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  }
+ ],
+ "open_questions": []
+}

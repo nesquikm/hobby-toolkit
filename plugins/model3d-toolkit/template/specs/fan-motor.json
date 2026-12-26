@@ -1,0 +1,14 @@
+{
+  "name": "Fan motor",
+  "qty": 1,
+  "geometry": "Flat can on a flange, bolted to the rear wall. z 0 = mounting face.",
+  "material": "Steel can, black plastic flange",
+  "mass_g": 9,
+  "mass_status": "est.",
+  "dims": [
+    {"name": "diameter", "value": 18.4, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"},
+    {"name": "height", "value": 8, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"},
+    {"name": "flange_diameter", "value": 21, "unit": "mm", "source": "design of the sample", "checked": "2026-12-26", "status": "verified"}
+  ],
+  "open_questions": ["Fixing screws of the flange are not modelled."]
+}

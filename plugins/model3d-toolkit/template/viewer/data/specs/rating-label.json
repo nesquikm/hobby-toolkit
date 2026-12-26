@@ -1,0 +1,41 @@
+{
+ "name": "Rating label",
+ "qty": 1,
+ "geometry": "Printed film, corners rounded. Origin: middle of the glued face.",
+ "material": "Polyester film",
+ "dims": [
+  {
+   "name": "width",
+   "value": 40,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "height",
+   "value": 20,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "corner_radius",
+   "value": 1.6,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "thickness",
+   "value": 0.12,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  }
+ ],
+ "open_questions": []
+}

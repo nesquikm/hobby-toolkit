@@ -1,0 +1,23 @@
+{
+  "macros": {
+    "boot": [{"set": {"volts": 4.18, "amps": 0.4, "lq": 100, "rssi_dbm": -32, "flash_pct": 3, "sats": 14}}, {"mode": {"ANGLE": 1}}, {"run": 6}],
+    "fly": [
+      {"mode": {"ARM": 1}}, {"thr": 34}, {"set": {"volts": 4.02, "amps": 6.8, "mah": 8, "g": 1.2, "motor_rpm": 24000, "sats": 17, "alt_m": 12, "speed_kmh": 31, "home_m": 24, "home_deg": 170, "flown_m": 40}}, {"run": 5},
+      {"thr": 27}, {"set": {"volts": 3.93, "amps": 5.2, "mah": 60, "rssi_dbm": -58, "g": 1.0, "flash_pct": 9, "motor_rpm": 21000, "alt_m": 25, "home_m": 140, "flown_m": 420}}, {"run": 40},
+      {"thr": 100}, {"set": {"volts": 3.52, "amps": 17.4, "mah": 75, "rssi_dbm": -71, "lq": 97, "g": 4.1, "motor_rpm": 46000, "speed_kmh": 118, "alt_m": 48}}, {"run": 1},
+      {"thr": 27}, {"set": {"volts": 3.84, "amps": 5.4, "mah": 140, "rssi_dbm": -63, "lq": 100, "g": 1.0, "flash_pct": 17, "motor_rpm": 21500, "speed_kmh": 44, "home_m": 215, "home_deg": 205, "flown_m": 910}}, {"run": 60},
+      {"set": {"volts": 3.78, "amps": 5.5, "mah": 212, "rssi_dbm": -67, "flash_pct": 24, "alt_m": 31, "home_m": 180, "flown_m": 1480}}, {"run": 45}
+    ]
+  },
+  "scenes": {
+    "flight": {"title": "In flight", "steps": ["boot", "fly", {"set": {"roll": 14, "pitch": 6, "g": 1.1}}, {"run": 1}]},
+    "low-battery": {"title": "In flight, battery low", "steps": ["boot", "fly", {"set": {"volts": 3.41, "amps": 5.9, "mah": 388, "roll": -8, "pitch": 4}}, {"run": 60}]},
+    "turtle": {"title": "Crashed, turtle mode on", "needs": "CRASHFLIP", "steps": ["boot", {"mode": {"CRASHFLIP": 1}}, {"set": {"roll": 171, "pitch": 24, "volts": 3.86, "mah": 96}}, {"run": 1}, {"mode": {"ARM": 1}}, {"run": 2}]},
+    "post-flight": {"title": "After the flight", "steps": ["boot", "fly", {"thr": 0}, {"mode": {"ARM": 0}}, {"set": {"volts": 3.91, "amps": 0.4, "g": 1.0, "motor_rpm": 0, "speed_kmh": 0}}, {"run": 3}], "check": false},
+    "before-arming": {"title": "Before arming", "steps": ["boot"]},
+    "long-flight": {"title": "In flight, after 4:15", "steps": ["boot", "fly", {"set": {"volts": 3.62, "mah": 372}}, {"run": 103}]},
+    "armed": {"title": "Just armed", "steps": ["boot", {"mode": {"ARM": 1}}, {"run": 0.1}], "grab": 0.2, "check": false},
+    "hard-turn": {"title": "Hard turn", "steps": ["boot", "fly", {"mode": {"AIRMODE": 1}}, {"set": {"roll": 40, "pitch": 12, "g": 2.3}}, {"stick": {"roll": 0.6, "pitch": 0.3, "yaw": -0.2}}, {"run": 3}]}
+  },
+  "default": ["flight", "low-battery", "turtle", "post-flight"]
+}

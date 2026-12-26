@@ -1,0 +1,14 @@
+{
+  "name": "Block (stand-in)",
+  "qty": 1,
+  "geometry": ["Rounded block to start from. Replace it with the first real part. z 0 = bottom, origin in the middle."],
+  "material": "Moulded plastic",
+  "dims": [
+    {"name": "width", "value": 60, "unit": "mm", "source": "placeholder, not measured", "checked": "2026-12-26", "status": "est."},
+    {"name": "depth", "value": 40, "unit": "mm", "source": "placeholder, not measured", "checked": "2026-12-26", "status": "est."},
+    {"name": "height", "value": 25, "unit": "mm", "source": "placeholder, not measured", "checked": "2026-12-26", "status": "est."},
+    {"name": "corner_radius", "value": 6, "unit": "mm", "source": "placeholder, not measured", "checked": "2026-12-26", "status": "est."},
+    {"name": "edge_radius", "value": 1.5, "unit": "mm", "source": "placeholder, not measured", "checked": "2026-12-26", "status": "est."}
+  ],
+  "open_questions": ["Everything: this is a stand-in."]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Motor wires",
+  "qty": 1,
+  "geometry": "Two wires from the motor flange, below the duct, to the plug on the back of the board. Hidden when the parts are pulled apart.",
+  "material": "PVC insulated copper wire",
+  "route": [[0, -12.2, 65.4], [0, -12.2, 59], [0, -12.1, 53], [0, -10.6, 49.4], [0, -8, 48], [0, -6.7, 46.6], [0, -6.6, 45.04]],
+  "dims": [
+    {"name": "diameter", "value": 1.1, "unit": "mm", "source": "estimate: usual size for this kind of part", "checked": "2026-12-26", "status": "est."}
+  ],
+  "open_questions": ["The route is free: only its two ends are fixed."]
+}

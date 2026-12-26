@@ -1,0 +1,201 @@
+{
+ "name": "Control board",
+ "qty": 1,
+ "geometry": [
+  "Double-sided board with a rotary control, a USB-C socket on the back and a lamp under a light pipe.",
+  "Origin: middle of the board, z 0 = back."
+ ],
+ "material": "Glass fibre, green solder mask",
+ "mass_g": 14,
+ "mass_status": "est.",
+ "dims": [
+  {
+   "name": "width",
+   "value": 50,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "height",
+   "value": 40,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "thickness",
+   "value": 1.6,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "notch_width",
+   "value": 7.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "note": "lower corners, clear of the screw posts"
+  },
+  {
+   "name": "notch_height",
+   "value": 8,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "post_spacing",
+   "value": 44,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "post_low",
+   "value": -7.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "post_high",
+   "value": 17,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "post_hole",
+   "value": 2.4,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "pot_x",
+   "value": 11.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "pot_y",
+   "value": 0.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "pot_height",
+   "value": 8.5,
+   "unit": "mm",
+   "source": "estimate: usual size for this kind of part",
+   "checked": "2026-12-26",
+   "status": "est."
+  },
+  {
+   "name": "bushing",
+   "value": 6.9,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "shaft",
+   "value": 6,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "shaft_end",
+   "value": 29,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "face",
+   "value": 19,
+   "unit": "mm",
+   "source": "board back at y -4, enclosure face at y 15",
+   "checked": "2026-12-26",
+   "status": "derived"
+  },
+  {
+   "name": "lamp_x",
+   "value": -18,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "lamp_y",
+   "value": 11.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "usb_width",
+   "value": 8.94,
+   "unit": "mm",
+   "source": "USB Type-C receptacle, outside of the shell",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "usb_height",
+   "value": 3.26,
+   "unit": "mm",
+   "source": "USB Type-C receptacle, outside of the shell",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "usb_y",
+   "value": -15.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "usb_length",
+   "value": 10.7,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "plug_y",
+   "value": 16.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  }
+ ],
+ "open_questions": [
+  "Small parts are placed freely: this board has no circuit diagram."
+ ]
+}

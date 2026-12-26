@@ -1,0 +1,14 @@
+{
+  "name": "model3d-toolkit",
+  "displayName": "Model 3D Toolkit",
+  "version": "0.1.0",
+  "description": "Build photorealistic, dimension-exact, interactive browser 3D models of real objects from photos, drawings, CAD files and measurements, check them, and share them as a web page or one offline HTML file.",
+  "author": {
+    "name": "nesquikm",
+    "url": "https://github.com/nesquikm"
+  },
+  "homepage": "https://github.com/nesquikm/hobby-toolkit",
+  "repository": "https://github.com/nesquikm/hobby-toolkit",
+  "license": "MIT",
+  "keywords": ["3d", "three.js", "3d-model", "photorealistic", "measurement", "webgl", "viewer"]
+}

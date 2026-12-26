@@ -1,0 +1,86 @@
+{
+ "name": "Fan rotor",
+ "qty": 1,
+ "geometry": [
+  "Seven twisted blades on a cup-shaped hub. Turns clockwise seen from the front and blows forward.",
+  "z 0 = middle of the blades."
+ ],
+ "material": "Moulded ABS, orange",
+ "mass_g": 4.2,
+ "mass_status": "est.",
+ "dims": [
+  {
+   "name": "diameter",
+   "value": 42,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "blades",
+   "value": 7,
+   "unit": "pcs",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "hub_diameter",
+   "value": 18,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "hub_depth",
+   "value": 10,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "blade_thickness",
+   "value": 0.9,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "root_chord",
+   "value": 9.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "tip_chord",
+   "value": 17.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "root_pitch",
+   "value": 40,
+   "unit": "deg",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "tip_pitch",
+   "value": 26,
+   "unit": "deg",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  }
+ ],
+ "open_questions": []
+}

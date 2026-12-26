@@ -1,0 +1,68 @@
+{
+ "name": "Speed knob",
+ "qty": 1,
+ "geometry": "Knurled ring with a turned cap set 0.35 mm deeper. Hollow below, so it clears the nut. z 0 = face of the enclosure.",
+ "material": "Turned aluminium, clear anodised",
+ "mass_g": 5.5,
+ "mass_status": "est.",
+ "dims": [
+  {
+   "name": "diameter",
+   "value": 18,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "height",
+   "value": 12,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "gap",
+   "value": 0.5,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "note": "to the enclosure"
+  },
+  {
+   "name": "bore",
+   "value": 6.04,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "bore_depth",
+   "value": 9.8,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "knurls",
+   "value": 80,
+   "unit": "pcs",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  },
+  {
+   "name": "knurl_depth",
+   "value": 0.22,
+   "unit": "mm",
+   "source": "design of the sample",
+   "checked": "2026-12-26",
+   "status": "verified"
+  }
+ ],
+ "open_questions": []
+}
