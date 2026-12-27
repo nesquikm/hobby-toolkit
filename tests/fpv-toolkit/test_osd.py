@@ -482,6 +482,35 @@ class RealBetaflight(Temp):
                 for name in ('sheet', 'flight-now', 'low-battery-now', 'turtle-now', 'post-flight-now'):
                     self.assertGreater((self.dir / 'o ut' / f'{name}.png').stat().st_size, 1000)
 
+    def test_background(self):
+        """The meadow leans and climbs like the plain sky and floor, fills the whole picture, and is the same every time."""
+        code = f"""if True:
+            import sys; sys.dont_write_bytecode = True; sys.path.insert(0, {str(self.root / 'scripts')!r})
+            import backdrop, osd
+            osd.pillow()
+            for roll, pitch in ((14, 6), (-8, 4), (40, 12), (171, 24), (0, 0), (-90, 0), (0, 90), (0, -90), (180, -60)):
+                for speed in (0, 44):
+                    size, state = (480, 270), dict(roll=roll, pitch=pitch, speed_kmh=speed)
+                    img, flat = backdrop.backdrop(size, state), osd.plain_backdrop(size, state)
+                    backdrop.view.cache_clear()
+                    assert img.tobytes() == backdrop.backdrop(size, state).tobytes(), 'not the same twice'
+                    assert min(max(p) for p in img.getdata()) > 15, ('a black hole', state)
+                    seen = [(p[2] > p[1], q == (112, 128, 142)) for p, q in zip(img.getdata(), flat.getdata())]
+                    if abs(pitch) < 30:
+                        assert sum(a == b for a, b in seen) > 0.8 * len(seen), ('sky and ground are not where they belong', state, sum(a == b for a, b in seen) / len(seen))
+            import resource
+            assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss < 1500 << 20, 'too much memory'
+            print('fine')"""
+        r = subprocess.run(['uv', 'run', '-q', '--no-project', '--with', 'pillow>=11.3,<13', 'python', '-c', code], capture_output=True, text=True, cwd=self.dir, timeout=240)
+        self.assertEqual(r.stdout.strip(), 'fine', r.stderr)
+
+    def test_plain(self):
+        d = self.put('d.txt', diff(lines=GOOD_HD))
+        self.run_osd('--diff', d, '--cells', '6', '--scene', 'low-battery')
+        meadow = (self.dir / 'o ut/low-battery-now.png').stat().st_size
+        self.run_osd('--diff', d, '--cells', '6', '--scene', 'low-battery', '--plain')
+        self.assertLess((self.dir / 'o ut/low-battery-now.png').stat().st_size, meadow / 5)
+
     def test_python_39(self):
         self.run_osd('--diff', self.put('d.txt', diff(lines=GOOD_HD)), '--cells', '6', '--scene', 'low-battery', python=('--python', '3.9'))
 

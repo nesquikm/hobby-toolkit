@@ -9,6 +9,7 @@ diff all + paste ──► real CLI code ──► settings ──► real OSD c
 | File in `scripts/` | What it does |
 |---|---|
 | `osd.py` | downloads, builds, plays scenes, draws, checks |
+| `backdrop.py` | the invented meadow behind the text. Takes `roll` and `pitch` of the scene; without `speed_kmh` the camera lies in the grass |
 | `scenes.json` | the made-up flights |
 | `harness/harness.c` | the fake world: sensors, clock, radio, GPS, arming, and the goggles' end of the serial line |
 | `harness/cli_wrap.c` | includes the firmware's `cli.c` to reuse the real `set`, `aux`, `adjrange`, `feature` and profile commands |

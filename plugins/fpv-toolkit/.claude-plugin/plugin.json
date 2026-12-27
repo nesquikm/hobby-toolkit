@@ -1,7 +1,7 @@
 {
   "name": "fpv-toolkit",
   "displayName": "FPV Toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look after FPV quads and EdgeTX radios: back up, check, compare and restore Betaflight settings and radio models, keep track of firmware versions, and preview the Betaflight OSD before you change it.",
   "author": {
     "name": "nesquikm",

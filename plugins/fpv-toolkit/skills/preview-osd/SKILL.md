@@ -45,6 +45,7 @@ FPV_DATA="${CLAUDE_PLUGIN_DATA}" uv run -q --script "${CLAUDE_PLUGIN_ROOT}/scrip
 | `--grid 50x18` | the grid of digital goggles that don't use 53x20. The saved file does not name it, so ask which goggles the user has and look the grid up |
 | `--camera pal` | analog video on AUTO: 16 rows for a PAL camera, 13 for `ntsc` |
 | `--option X` | a build option, name or number. Replaces `build_options` of the fleet file |
+| `--plain` | a grey background instead of the meadow, if the user wants it |
 | `--diff FILE`, `--fleet PATH`, `--rf-mode N`, `--scenes FILE`, `--font NAME`, `--out DIR` | another file, the fleet file or folder, the ELRS mode number before the link quality, your own scenes, another font, where the pictures go (default: a new temporary folder) |
 
 **Build options** decide which elements exist (GPS elements need `USE_GPS`). Ask the user to type `options` in the CLI. It prints numbers: pass each as `--option 16417`,
@@ -88,7 +89,7 @@ Say so when it matters:
 
 - **The letters.** Digital goggles may draw the same characters in their own font. Positions are right, shapes can differ.
 - **The goggles' own icons** were measured on DJI Goggles 2 only ([PR 15828](https://github.com/betaflight/betaflight/pull/15828)). Other goggles are not checked.
-- **Camera tilt.** The grey background ignores it, so on a real picture the horizon line sits elsewhere.
+- **The landscape** behind the text is invented, the same meadow every time; only its tilt comes from the scene. It ignores the camera tilt, so on a real picture the horizon line sits elsewhere.
 - **The horizon's angle.** Betaflight draws it about 1.4 times steeper than the real one. That is the firmware. Compare only which way it leans.
 - **Elements with no fake behind them** show zeros or dashes: ESC temperature and VTX, for example. GPS, altitude and distance are made up.
 - **Warnings that block arming** never appear, because here the arm switch always arms. GPS Rescue is always ready once there is a fix.

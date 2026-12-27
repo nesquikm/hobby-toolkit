@@ -135,7 +135,7 @@ Here they add the used mAh, and an arrow that shows which way to push the stick 
 
 ![OSD of a Meteor75 in flight and after a crash, before and after the new settings](docs/images/osd-preview.jpg)
 
-Text and positions come from Betaflight's own code, run on your computer. The flight is made up, and the goggles may draw the letters in their own font.
+Text and positions come from Betaflight's own code, run on your computer. The flight and the landscape are made up, and the goggles may draw the letters in their own font.
 
 **No script writes to a quad or to a radio.** You run the Betaflight CLI and give Claude the output. Files for the radio's card are copied by Claude only after your OK, with a backup before and a check after.
 

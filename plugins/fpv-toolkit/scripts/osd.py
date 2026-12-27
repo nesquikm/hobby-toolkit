@@ -405,9 +405,10 @@ class Screen:
 
 def pillow():
     """Pillow is only needed for the pictures, so --help and the tests run without it."""
-    global Image, ImageDraw, ImageFont
+    global Image, ImageDraw, ImageFont, backdrop
     try:
         from PIL import Image, ImageDraw, ImageFont
+        import backdrop
     except ImportError:
         stop(f"Pillow is missing. Run it with uv, which brings Pillow along: uv run -q --script \"{Path(__file__).resolve()}\" ...\n"
              "uv is at https://docs.astral.sh/uv/. Or install Pillow for this Python yourself.")
@@ -429,8 +430,8 @@ def load_font(name):
     return glyphs
 
 
-def backdrop(size, state):
-    """A plain sky and floor, tilted like the quad, so the horizon line can be judged."""
+def plain_backdrop(size, state):
+    """A grey sky and floor, tilted like the quad."""
     w, h = size
     img = Image.new("RGB", size, (112, 128, 142))
     roll, pitch = math.radians(state.get("roll", 0)), state.get("pitch", 0)
@@ -450,14 +451,14 @@ def ui_font(size):
     return ImageFont.truetype(path, size) if Path(path).exists() else ImageFont.load_default(size)
 
 
-def draw(screen, glyphs, scale, zones=()):
+def draw(screen, glyphs, scale, zones=(), plain=False):
     rows, cols = len(screen.grid), len(screen.grid[0])
     cw, ch = GLYPH_W * scale, GLYPH_H * scale
     # the OSD is as tall as the picture: 16:9 for digital, 4:3 for the 30 columns of analog video
     h = rows * ch
     w = max(cols * cw, round(h * (4 / 3 if cols <= 30 else 16 / 9)))
     left = (w - cols * cw) // 2
-    img = backdrop((w, h), screen.state)
+    img = (plain_backdrop if plain else backdrop.backdrop)((w, h), screen.state)
     if zones:
         shade = ImageDraw.Draw(img, "RGBA")
         for r, c0, c1 in zones:
@@ -472,10 +473,10 @@ def draw(screen, glyphs, scale, zones=()):
     return img
 
 
-def sheet(title, warning, columns, rows, footer, glyphs, zones):
+def sheet(title, warning, columns, rows, footer, glyphs, zones, plain=False):
     """columns: names. rows: [(scene title, [Screen, ...], [caption, ...])]"""
     scale, pad = 2, 28
-    tiles = [[draw(s, glyphs, scale, zones) for s in screens] for _, screens, _ in rows]
+    tiles = [[draw(s, glyphs, scale, zones, plain) for s in screens] for _, screens, _ in rows]
     tw, th = (max(t.size[i] for row in tiles for t in row) for i in (0, 1))
     big, mid, small = ui_font(44), ui_font(32), ui_font(24)
     width = max(pad + len(columns) * (tw + pad), 1000)
@@ -751,6 +752,7 @@ def arguments(argv):
     ap.add_argument("--grid", type=grid_size, help="columns x rows of digital goggles, like 50x18; a `diff all` does not name it. Default: 53x20, as in Betaflight")
     ap.add_argument("--camera", choices=("pal", "ntsc"), help="analog video on AUTO: the camera decides between 16 rows (pal) and 13 (ntsc)")
     ap.add_argument("--font", choices=FONTS, default="betaflight", metavar="NAME", help="Betaflight app font: " + ", ".join(FONTS))
+    ap.add_argument("--plain", action="store_true", help="a grey background instead of the meadow")
     ap.add_argument("--out", type=Path, help="folder for the pictures; pictures and the report of the same names from an earlier run are replaced. Default: a new temporary folder")
     return ap.parse_args(argv)
 
@@ -904,7 +906,7 @@ def main(argv=None):
         for (which, _), screen in zip(configs, screens):
             blinking = blink_text(screen)
             captions.append("blinking: " + ", ".join(blinking) if blinking else "")
-            draw(screen, glyphs, 3, zones).save(out / f"{name}-{which.replace(' ', '-')}.png")
+            draw(screen, glyphs, 3, zones, args.plain).save(out / f"{name}-{which.replace(' ', '-')}.png")
             load = screen.bytes_per_s / 115.2
             report.append(f"-- {which}" + ("" if analog else f": {load:.0f} % of a 115200-baud port") + (f", {captions[-1]}" if blinking else ""))
             report += [f"{r:>4} |{t}" for r, t in enumerate(screen.text()) if t.strip()]
@@ -950,9 +952,9 @@ def main(argv=None):
     report += [f"\n== elements, {label} (rows and columns count from 0)", *("  " + r for r in layout_table(last))]
     report += [f"\n== switches, {label} (hold one with --aux)", *("  " + r for r in switch_table(last, src))]
 
-    footer = (f"Text and positions come from the real Betaflight code and a saved config ({diff_path.name}). The flight is "
-              "made up. The letters are Betaflight's font" + ("." if analog else "; the goggles may draw the same characters in their own."))
-    sheet(title, warning, [n for n, _ in configs], rows, footer, glyphs, zones).save(out / "sheet.png")
+    footer = (f"Text and positions come from the real Betaflight code and a saved config ({diff_path.name}). The flight "
+              "and the landscape are made up. The letters are Betaflight's font" + ("." if analog else "; the goggles may draw the same characters in their own."))
+    sheet(title, warning, [n for n, _ in configs], rows, footer, glyphs, zones, args.plain).save(out / "sheet.png")
     (out / "report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
     print(f"\npictures: {out}/sheet.png and full-size PNGs, <scene>-now.png" + (" and <scene>-with-the-paste.png" if paste_lines else ""))
