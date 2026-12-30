@@ -2,6 +2,7 @@
 With FPV_TEST_NETWORK=1 it also downloads Betaflight 2026.6.2 and 2026.12.2, builds the harness and draws (macOS, uv; a few minutes).
 Set FPV_DATA to keep the downloads for the next run."""
 import contextlib, io, json, os, shutil, stat, subprocess, sys, tempfile, unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
@@ -484,25 +485,28 @@ class RealBetaflight(Temp):
 
     def test_background(self):
         """The meadow leans and climbs like the plain sky and floor, fills the whole picture, and is the same every time."""
+        views = [(v, speed) for v in ((14, 6), (-8, 4), (40, 12), (171, 24), (0, 0), (-90, 0), (0, 90), (0, -90), (180, -60)) for speed in (0, 44)]
         code = f"""if True:
             import sys; sys.dont_write_bytecode = True; sys.path.insert(0, {str(self.root / 'scripts')!r})
             import backdrop, osd
             osd.pillow()
-            for roll, pitch in ((14, 6), (-8, 4), (40, 12), (171, 24), (0, 0), (-90, 0), (0, 90), (0, -90), (180, -60)):
-                for speed in (0, 44):
-                    size, state = (480, 270), dict(roll=roll, pitch=pitch, speed_kmh=speed)
-                    img, flat = backdrop.backdrop(size, state), osd.plain_backdrop(size, state)
-                    backdrop.view.cache_clear()
-                    assert img.tobytes() == backdrop.backdrop(size, state).tobytes(), 'not the same twice'
-                    assert min(max(p) for p in img.getdata()) > 15, ('a black hole', state)
-                    seen = [(p[2] > p[1], q == (112, 128, 142)) for p, q in zip(img.getdata(), flat.getdata())]
-                    if abs(pitch) < 30:
-                        assert sum(a == b for a, b in seen) > 0.8 * len(seen), ('sky and ground are not where they belong', state, sum(a == b for a, b in seen) / len(seen))
+            for (roll, pitch), speed in eval(sys.argv[1]):
+                size, state = (480, 270), dict(roll=roll, pitch=pitch, speed_kmh=speed)
+                img, flat = backdrop.backdrop(size, state), osd.plain_backdrop(size, state)
+                backdrop.view.cache_clear()
+                assert img.tobytes() == backdrop.backdrop(size, state).tobytes(), 'not the same twice'
+                assert min(max(p) for p in img.getdata()) > 15, ('a black hole', state)
+                seen = [(p[2] > p[1], q == (112, 128, 142)) for p, q in zip(img.getdata(), flat.getdata())]
+                if abs(pitch) < 30:
+                    assert sum(a == b for a, b in seen) > 0.8 * len(seen), ('sky and ground are not where they belong', state, sum(a == b for a, b in seen) / len(seen))
             import resource
-            assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss < 1500 << 20, 'too much memory'
-            print('fine')"""
-        r = subprocess.run(['uv', 'run', '-q', '--no-project', '--with', 'pillow>=11.3,<13', 'python', '-c', code], capture_output=True, text=True, cwd=self.dir, timeout=240)
-        self.assertEqual(r.stdout.strip(), 'fine', r.stderr)
+            print('fine', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 20)"""
+        def look(part):       # three views in one process, six processes at a time
+            return subprocess.run(['uv', 'run', '-q', '--no-project', '--with', 'pillow>=11.3,<13', 'python', '-c', code, repr(part)], capture_output=True, text=True, cwd=self.dir, timeout=240)
+        with ThreadPoolExecutor(6) as pool:
+            for r in pool.map(look, [views[i::6] for i in range(6)]):
+                self.assertRegex(r.stdout, r'^fine \d+$', r.stderr)
+                self.assertLess(int(r.stdout.split()[1]), 600, 'too much memory')
 
     def test_plain(self):
         d = self.put('d.txt', diff(lines=GOOD_HD))

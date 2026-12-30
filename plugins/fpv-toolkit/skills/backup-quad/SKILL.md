@@ -4,7 +4,7 @@ description: >-
   Saves, checks, compares and restores the Betaflight settings of FPV quads as files (CLI `diff all`, `dump all`). Use it when the user pastes Betaflight CLI output, and for
   "save this diff", "back up my quad", "what changed", "are my two quads set up the same", "which file do I restore", "did the save work", "copy these settings to the other quad",
   "put my old settings on the new flight controller", "what do I save before I flash Betaflight", and before and after any block of CLI lines is given to the user.
-  Not for the storage of an EdgeTX radio (backup-radio), for which firmware is new or worth it (check-firmware), for pictures of the OSD (preview-osd) or for making the list of quads (setup-fleet).
+  Not for the storage of an EdgeTX radio (backup-radio), for which firmware is new or worth it (check-firmware), for pictures of the OSD (preview-osd), for flight logs (read-log) or for making the list of quads (setup-fleet).
 argument-hint: "[file with diff all] [what was changed]"
 ---
 

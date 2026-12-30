@@ -11,7 +11,7 @@ Install one or both:
 | Plugin | What it is for |
 |---|---|
 | [model3d-toolkit](#model-3d-toolkit) | photorealistic, dimension-exact browser 3D models of real objects, from photos, drawings, CAD files and measurements |
-| [fpv-toolkit](#fpv-toolkit) | care of FPV quads and radios: backups of Betaflight and EdgeTX, firmware tracking, a preview of the OSD |
+| [fpv-toolkit](#fpv-toolkit) | care of FPV quads and radios: backups of Betaflight and EdgeTX, firmware tracking, a preview of the OSD, blackbox logs: flight reports, crashes, filters, PIDs |
 
 ## Install
 
@@ -39,7 +39,8 @@ Keep that folder: the plugins run from it. After a `git pull`, start a new sessi
 claude --plugin-dir /path/to/hobby-toolkit/plugins/fpv-toolkit
 ```
 
-Update an install from GitHub with `claude plugin update fpv-toolkit@hobby-toolkit`. Remove either kind with `claude plugin uninstall fpv-toolkit@hobby-toolkit`; the same for the other plugin.
+Update an install from GitHub with `claude plugin marketplace update hobby-toolkit`, then `claude plugin update fpv-toolkit@hobby-toolkit`. Then type `/reload-plugins` or start a new session.
+Claude Code does not update plugins from this marketplace by itself, unless you turn that on in `/plugin` > Marketplaces. Remove either kind with `claude plugin uninstall fpv-toolkit@hobby-toolkit`; the same for the other plugin.
 
 Claude Code asks before it runs the scripts of a plugin, unless your permission settings allow it.
 
@@ -124,7 +125,7 @@ The plugin has no server and sends nothing anywhere by itself. It runs scripts o
 
 ## FPV Toolkit
 
-Skills for the paperwork of an FPV hobby: **what is on my quads and my radio, is it saved, what changed, and should I update?**
+Skills for the paperwork of an FPV hobby: **what is on my quads and my radio, is it saved, what changed, should I update, and what does the flight log say?**
 It knows [Betaflight](https://github.com/betaflight/betaflight) quads and [EdgeTX](https://github.com/EdgeTX/edgetx) radios, and follows the releases of any firmware. Ask, for example:
 
 > Set up my fleet: a whoop, a 5 inch and one radio.
@@ -137,13 +138,20 @@ Here they add the used mAh, and an arrow that shows which way to push the stick 
 
 Text and positions come from Betaflight's own code, run on your computer. The flight and the landscape are made up, and the goggles may draw the letters in their own font.
 
+Give it a blackbox log, and it tells you what is in it: how the flight was, why the quad fell, where a vibration comes from, how much reserve the PID loop has. For example:
+
+> My motors get hot since the last crash. Here is the log.
+
+It looks for a loose or bent part before it touches a setting, and "the log cannot tell" is one of its answers.
+
 **No script writes to a quad or to a radio.** You run the Betaflight CLI and give Claude the output. Files for the radio's card are copied by Claude only after your OK, with a backup before and a check after.
 
 ### Requirements
 
 | Needed | For |
 |---|---|
-| Python 3.9 or newer, nothing else | the fleet file, quad and radio backups, the firmware list |
+| Python 3.9 or newer, nothing else | the fleet file, quad and radio backups, the firmware list, `read-log`, `explain-crash` |
+| [uv](https://docs.astral.sh/uv/), which fetches numpy once | `tune-filters`, `tune-pids` |
 | git | the firmware list, only when GitHub's release list does not answer |
 | macOS, the Xcode command line tools (`xcode-select --install`), [uv](https://docs.astral.sh/uv/) | the OSD preview |
 | Internet | looking for new firmware; the first OSD preview of each firmware version, which downloads about 15 MB of Betaflight source and builds it |
@@ -159,6 +167,10 @@ Claude picks the right one from your request. You can also type the command. Beg
 | `/fpv-toolkit:backup-radio` | saves models, settings and chosen files of an EdgeTX radio, finds models that were silently damaged, helps to rebuild an SD card | "The radio is connected, back it up" |
 | `/fpv-toolkit:check-firmware` | compares what is installed with what is released, reads the release notes and the reports of other pilots, and says wait, update or skip | "Do I need to update anything?" |
 | `/fpv-toolkit:preview-osd` | draws the OSD with Betaflight's own code, in flight and after it, today's beside the planned one; finds overlaps and refused lines | "What will my OSD look like with these lines?" |
+| `/fpv-toolkit:read-log` | reads a blackbox log: battery, motors, vibration, how good the log is; compares two flights; sets up logging | "How was this flight?" |
+| `/fpv-toolkit:explain-crash` | a timeline of the last seconds and the causes that fit, with what speaks for and against each | "Why did it fall out of the sky?" |
+| `/fpv-toolkit:tune-filters` | tells a bent propeller from a ringing frame and from an oscillation, then calculates small filter steps | "Where does this buzz come from?" |
+| `/fpv-toolkit:tune-pids` | plans and analyses a chirp flight: stability reserve of each axis, and what other gains would do | "Is this autotune result safe?" |
 
 ### The fleet folder
 
@@ -178,6 +190,8 @@ The first backup of a radio has nothing to be compared with, so it asks you to l
 
 - **Tested with** real output of Betaflight 2026.6 and 2026.12, one EdgeTX colour radio (TX16S MK3), and macOS.
 - **Not tested:** Betaflight 4.3 to 4.5 and 2025.12 (only their source was read), other radios, black-and-white radios, Linux and Windows. A restore onto a quad or a radio is a written procedure for you and Claude; it was not part of the tests.
+- **Blackbox logs:** Betaflight 4.3 and newer. Real logs came from one 75 mm quad with 2026.6 and 2026.12, and from a few public logs of other quads with test versions. Logs of 4.5 and most faults (failsafe, power loss, a stopped motor, a frozen gyro) were only tested with invented logs.
+  The limits for "too much" come from these few quads: on yours, compare with an earlier good flight. No filter or PID advice was flight tested.
 - INAV, OpenTX and the old binary radio storage are not supported.
 - The OSD preview needs macOS and Betaflight 2026.6 or newer on an STM32 board. Wings, flight plan and pitot builds are refused. Analog and GPS pictures were checked against the firmware code, never against real goggles.
 - `diff all` is not the whole quad: ESCs, the ELRS receiver and a digital video unit keep their own settings.
@@ -197,6 +211,8 @@ The plugin comes without any warranty. It is not made or approved by the Betafli
 - your registration number, craft and pilot names
 - GPS and home position, and Wi-Fi passwords in files you save with them
 
+Blackbox logs hold the craft name, the number of the controller and, with GPS, every place you flew over. The scripts leave these out of what they print, but they show the file name, which often has the craft name in it, and the log file still holds everything: think before you send one to somebody.
+
 If the folder is in a git repository, make sure that it is a private one. Claude does not commit or push unless you ask. OSD pictures can show the craft and pilot name.
 
 The plugin has no server. Your backups are not uploaded by its scripts, but Claude reads what it works on, as in every Claude Code session. The scripts contact only these:
@@ -205,8 +221,8 @@ The plugin has no server. Your backups are not uploaded by its scripts, but Clau
 |---|---|---|
 | api.github.com, github.com | looking for releases | the names of the public repositories you follow |
 | github.com, raw.githubusercontent.com | OSD preview | the Betaflight version and the board type |
-| pypi.org, files.pythonhosted.org | OSD preview: `uv` fetches Pillow once | nothing about your quad |
-| releases.astral.sh or github.com | OSD preview: `uv` fetches a Python if yours does not fit | nothing about your quad |
+| pypi.org, files.pythonhosted.org | OSD preview, `tune-filters` and `tune-pids`: `uv` fetches Pillow or numpy once | nothing about your quad |
+| releases.astral.sh or github.com | the same three: `uv` fetches a Python if yours does not fit | nothing about your quad |
 | build.betaflight.com | OSD preview with numbers as build options; `setup-fleet` when it looks up a build key | the Betaflight version; the build key |
 
 `check-firmware` also makes Claude search the web and open makers' pages.

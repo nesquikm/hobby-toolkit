@@ -4,6 +4,22 @@ All notable changes to the plugins in this repository are documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## fpv-toolkit [0.2.0] - 2026-12-30
+
+### Added
+
+- `read-log`: a report of a blackbox log (battery, motors, vibration, tracking, quality of the log), a comparison of two flights that refuses when they are too different, and how to set up logging.
+- `explain-crash`: finds the first abnormal moment, prints a timeline and weighs the causes. It never names one as certain.
+- `tune-filters`: sorts vibration into motors, frame, oscillation and folded harmonics, and calculates noise and delay of other filter settings. Hardware checks come before settings.
+- `tune-pids`: plans and analyses chirp flights (Betaflight 2025.12 and newer): phase margin and Ms of the whole loop, what other gains would do, and why the App's Autotune shows another number.
+- A decoder for blackbox logs, written from the format, in plain Python. It names damage and gaps, and leaves out the name of the craft and the number of the controller.
+
+`tune-filters` and `tune-pids` need `uv`, which fetches numpy once.
+
+### Changed
+
+- `backup-quad` hands flight logs over to `read-log`.
+
 ## fpv-toolkit [0.1.1] - 2026-12-27
 
 ### Changed

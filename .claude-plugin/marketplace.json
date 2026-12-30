@@ -18,13 +18,14 @@
         "3d-model",
         "photorealistic",
         "measurement",
+        "webgl",
         "viewer"
       ]
     },
     {
       "name": "fpv-toolkit",
       "source": "./plugins/fpv-toolkit",
-      "description": "Look after FPV quads and EdgeTX radios: back up, check, compare and restore Betaflight settings and radio models, keep track of firmware versions, and preview the Betaflight OSD before you change it.",
+      "description": "Look after FPV quads and EdgeTX radios: back up, check, compare and restore Betaflight settings and radio models, keep track of firmware versions, preview the Betaflight OSD, and read blackbox logs: flight reports, crashes, vibration and filters, PID tuning with chirp flights.",
       "category": "productivity",
       "keywords": [
         "fpv",
@@ -33,7 +34,10 @@
         "expresslrs",
         "osd",
         "backup",
-        "firmware"
+        "firmware",
+        "blackbox",
+        "pid-tuning",
+        "drone"
       ]
     }
   ]

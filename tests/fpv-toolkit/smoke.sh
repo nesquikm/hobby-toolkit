@@ -22,11 +22,26 @@ echo "== texts and unit tests"
 if command -v claude >/dev/null; then want 0 passed "validate the marketplace" claude plugin validate --strict "$REPO"; want 0 passed "validate the plugin" claude plugin validate --strict "$SRC"
 else echo "FAIL  claude is not installed, nothing validated"; echo validate >>"$T/failed"; fi
 want 0 "" "commands, options and paths in the texts exist" python3 "$REPO/tests/commands.py" check "$SRC"
-for t in fleet firmware quad radio osd; do want 0 "OK" "unit tests of $t.py" env FPV_TEST_NETWORK=1 "$PY" "$HERE/test_$t.py" & done; wait
+want 0 "OK" "unit tests of release.py" "$PY" "$REPO/tests/test_release.py"
+for t in fleet firmware quad radio bbl flight crash noise chirp; do want 0 "OK" "unit tests of $t.py" env FPV_TEST_NETWORK=1 "$PY" "$HERE/test_$t.py" & done
+want 0 "OK" "unit tests of osd.py" env FPV_TEST_NETWORK=1 "$PY" "$HERE/parallel.py" test_osd RealBetaflight test_digital_clean_both_versions & wait
 
 cp -R "$SRC" "$CLAUDE_PLUGIN_ROOT"; chmod -R a-w "$CLAUDE_PLUGIN_ROOT"; S="$CLAUDE_PLUGIN_ROOT/scripts"; W="$T/w"; F="$W/my fleet"
 want 0 "" "make an invented fleet" "$PY" "$HERE/fixtures.py" make "$W"
 [ -s "$F/fleet.json" ] || exit 1
+L="$W/my logs"; mkdir "$L"
+want 0 "" "make invented flight logs" uv run -q --with 'numpy>=1.26,<3' python -B - "$HERE" "$L" <<'P'
+import sys
+sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1])
+from pathlib import Path
+import test_flight as R, test_crash as C, test_noise as N, test_chirp as P
+L = Path(sys.argv[2]); put = lambda name, data: (L / (name + '.bbl')).write_bytes(data)
+put('flight', R.flight(rpm=12000)); put('flight 2', R.flight(rpm=12000, seed=2)); put('shaking', R.flight(rpm=12000, seed=3, shake=12)); put('bench', R.flight(still=True))
+C.write_sample(L / 'crash.bbl'); put('no crash', C.Sim().data())
+put('quiet', N.flight()); put('oscillation', N.flight(line=(140, 20)))
+for k in ('good', 'normal', 'knock', 'gains', 'little', 'no D', 'turned in'): put('chirp ' + k, P.SCENES[k]())
+put('cut', R.flight(rpm=12000)[:200000]); put('junk', b'no log at all' * 99)
+P
 day=$(date +%F)
 
 echo "== the commands of each skill, as written"
@@ -53,10 +68,16 @@ looked() { ! grep -E "FAILED|WEAK" "$T/logs/skill_check_firmware.txt" && grep -q
 want 0 "" "  GitHub's release list was read" looked
 want 0 "" "skill preview-osd" skill preview-osd '0\ 0\ '
 want 0 "" "  there is a sheet of pictures" test -s "$F/osd-preview/sheet.png"
+FILE="$L/flight.bbl" OLD="$L/flight.bbl" NEW="$L/flight 2.bbl" want 0 "looks like a flight" "skill read-log" skill read-log '0\ 0\ 0\ 0\ '
+FILE="$L/crash.bbl" want 0 "motor 2 (front right) turned far too slowly" "skill explain-crash" skill explain-crash '0\ 1\ 1\ 1\ '
+FILE="$L/oscillation.bbl" OLD="$L/quiet.bbl" NEW="$L/oscillation.bbl" NAME=rpm_filter_q VALUE=600 want 0 "SUSTAINED OSCILLATION, 140 Hz on pitch" "skill tune-filters" skill tune-filters '1\ 1\ 1\ 1\ '
+# follow ends with 1: only the pitch stick moves in that flight, so it cannot tell for roll and yaw
+FILE="$L/chirp good.bbl" NORMAL_FLIGHT="$L/chirp normal.bbl" want 0 "RESULT: usual" "skill tune-pids" skill tune-pids '0\ 0\ 0\ 1\ '
 
 echo "== planted faults must be found"
-for s in fleet firmware quad radio; do want 2 "" "$s.py: an unknown option" "$PY" "$S/$s.py" --nonsense; done
+for s in fleet firmware quad radio bbl flight crash; do want 2 "" "$s.py: an unknown option" "$PY" "$S/$s.py" --nonsense; done
 want 2 "" "osd.py: an unknown option" uv run -q --script "$S/osd.py" whoop --nonsense
+for s in "noise sources" "chirp sweeps"; do set -- $s; want 2 "" "$1.py: an unknown option" uv run -q --script "$S/$1.py" $2 "$L/quiet.bbl" --nonsense; done
 want 2 "exists already" "a second init" "$PY" "$S/fleet.py" init "$F"
 mkdir "$W/empty"; for s in "firmware status" "quad list" "radio status" "fleet show"; do set -- $s; (cd "$W/empty" && want 2 "No fleet.json" "$1.py without a fleet file" "$PY" "$S/$1.py" "$2"); done
 mkdir "$W/bad"; sed 's/"quads"/"quats"/' "$F/fleet.json" >"$W/bad/fleet.json"
@@ -84,6 +105,22 @@ want 1 "REFUSED" "an OSD line that the quad would refuse" uv run -q --script "$S
 mkdir "$W/notes"; echo mine >"$W/notes/report.txt"
 want 2 "not from this script" "a folder with a report of somebody else" uv run -q --script "$S/osd.py" whoop --cells 1 --scene flight --out "$W/notes"
 want 0 mine "  which is still there" cat "$W/notes/report.txt"
+fl() { "$PY" "$S/flight.py" "$@"; }; cr() { "$PY" "$S/crash.py" "$@"; }; no() { uv run -q --script "$S/noise.py" "$@"; }; ch() { uv run -q --script "$S/chirp.py" "$@"; }
+want 1 "more than usual on pitch" "a flight that shakes" fl report "$L/shaking.bbl"
+want 1 "Verdict: CHANGED" "  it is not like the flight before" fl compare "$L/flight.bbl" "$L/shaking.bbl"
+want 1 "THE SAME LOG TWICE" "one log compared with itself" fl compare "$L/flight.bbl" "$L/flight.bbl"
+want 1 "PROBABLY A BENCH TEST" "a bench test is no flight" fl report "$L/bench.bbl"
+want 1 "no end mark" "a log that was cut off" "$PY" "$S/bbl.py" list "$L/cut.bbl"
+want 2 "no blackbox log" "a file that is no log" "$PY" "$S/bbl.py" list "$L/junk.bbl"
+want 0 "no crash found" "a flight without a crash" cr "$L/no crash.bbl"
+want 0 "" "a quiet flight has no finding about noise" no sources "$L/quiet.bbl"
+want 0 "" "  and its filters are fine" no filters "$L/quiet.bbl"
+want 1 "NO LOW-PASS ON D" "filter settings that let all noise reach D" no filters "$L/quiet.bbl" --set dterm_lpf1_dyn_min_hz=0 --set dterm_lpf1_static_hz=0 --set dterm_lpf2_static_hz=0
+want 1 "a knock" "a chirp sweep with a knock" ch sweeps "$L/chirp knock.bbl"
+want 1 "the D term was not logged" "a chirp log without the D term" ch sweeps "$L/chirp no D.bbl"
+want 1 "a setting was changed in flight" "a gain changed during a sweep" ch sweeps "$L/chirp turned in.bbl"
+want 1 "STOP: no result" "a header with other gains than were flown" ch analyse "$L/chirp gains.bbl"
+want 1 "LITTLE RESERVE" "a loop close to oscillation" ch analyse "$L/chirp little.bbl"
 text() { rm -rf "$T/plugins"; mkdir "$T/plugins"; cp -R "$SRC" "$T/plugins/fpv-toolkit"; "$PY" -c 'import sys
 p, a, b = sys.argv[1:]; s = open(p).read(); assert a in s, "not found: " + a; open(p, "w").write(s.replace(a, b, 1))' "$T/plugins/fpv-toolkit/$2" "$3" "$4" && want 1 "$5" "$1" python3 "$REPO/tests/commands.py" check "$T/plugins/fpv-toolkit"; }
 text "a text with an option that does not exist" skills/backup-radio/SKILL.md '--same-radio' '--equal-radio' "--equal-radio is not an option"
